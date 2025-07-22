@@ -13,10 +13,10 @@ func Apply(w *world.World) {
 	w.Handle(&handler{})
 }
 
-func (h *handler) HandleEntitySpawn(tx *world.Tx, e world.Entity) {
+func (handler) HandleEntitySpawn(tx *world.Tx, e world.Entity) {
 	ctx := context.NewEntitySpawnContext(e)
 
-	for _, hand := range entitySpawnRegistry.All() {
-		hand.HandleEntitySpawn(tx, ctx)
+	for h := range entitySpawnRegistry.All() {
+		h.HandleEntitySpawn(tx, ctx)
 	}
 }
