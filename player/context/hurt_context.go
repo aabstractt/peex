@@ -61,25 +61,31 @@ func (ctx *HurtContext) SetAttackImmunity(immunity time.Duration) {
 	ctx.attackImmunity = immunity
 }
 
-// Attacker returns the attacker of the player, if the source of the damage is an attack damage source or a
-// projectile damage source. If the source is neither of these, nil is returned.
-func (ctx *HurtContext) Attacker() *player.Player {
-	if srcAttack, ok := ctx.src.(entity.AttackDamageSource); !ok {
-		if ent, ok := srcAttack.Attacker.(*player.Player); ok {
-			return ent
-		}
+// Source returns the source of the damage that is dealt to the player.
+func (ctx *HurtContext) Source() world.DamageSource {
+	return ctx.src
+}
 
-		return nil
-	} else if srcProj, ok := ctx.src.(entity.ProjectileDamageSource); ok {
-		if ent, ok := srcProj.Owner.(*player.Player); ok {
-			return ent
-		}
+// AttackerFromSource returns the attacker of the player, if the source of the damage is an attack damage source or a
+// projectile damage source. If the source is neither of these, nil is returned.
+func AttackerFromSource(src world.DamageSource) *player.Player {
+	if srcAttack, ok := src.(entity.AttackDamageSource); ok {
+		return player_from_entity(srcAttack.Attacker)
+	} else if srcProj, ok := src.(entity.ProjectileDamageSource); ok {
+		return player_from_entity(srcProj.Owner)
 	}
 
 	return nil
 }
 
-// Source returns the source of the damage that is dealt to the player.
-func (ctx *HurtContext) Source() world.DamageSource {
-	return ctx.src
+func player_from_entity(ent world.Entity) *player.Player {
+	if ent == nil {
+		return nil
+	}
+
+	if p, ok := ent.(*player.Player); ok {
+		return p
+	}
+
+	return nil
 }

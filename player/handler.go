@@ -4,7 +4,6 @@ import (
 	"github.com/aabstractt/peex/player/context"
 	"github.com/df-mc/dragonfly/server"
 	"github.com/df-mc/dragonfly/server/block/cube"
-	"github.com/df-mc/dragonfly/server/entity"
 	"github.com/df-mc/dragonfly/server/item"
 	"github.com/df-mc/dragonfly/server/player"
 	"github.com/df-mc/dragonfly/server/world"
@@ -108,15 +107,11 @@ func (Handler) HandleHurt(ectx *player.Context, damage *float64, immune bool, at
 // HandleDeath handles the player dying to a particular damage cause.
 func (Handler) HandleDeath(p *player.Player, src world.DamageSource, keepInv *bool) {
 	ctx := context.NewDeathContext(src, *keepInv)
+	ctx.SetKiller(context.AttackerFromSource(src))
+
 	ctx.SetMessageCondition(func(p *player.Player) bool {
 		return true
 	})
-
-	if srcAttack, ok := src.(entity.AttackDamageSource); ok {
-		if attacker, ok := srcAttack.Attacker.(*player.Player); ok {
-			ctx.SetKiller(attacker)
-		}
-	}
 
 	for h := range deathRegistry.All() {
 		h.HandleDeath(p, ctx)
