@@ -138,6 +138,17 @@ func (Handler) HandleDeath(p *player.Player, src world.DamageSource, keepInv *bo
 	}
 }
 
+func (Handler) HandleRespawn(p *player.Player, destination *mgl64.Vec3, w **world.World) {
+	ctx := context.NewRespawnContext(*destination, *w)
+
+	for h := range respawnRegistry.All() {
+		h.HandleRespawn(p, ctx)
+	}
+
+	*destination = ctx.Destination()
+	*w = ctx.World()
+}
+
 // HandleFoodLoss handles the player losing food. ctx.Cancel() may be called to cancel the food loss.
 func (Handler) HandleFoodLoss(ectx *player.Context, from int, to *int) {
 	ctx := context.NewFoodLossContext(from, *to)
