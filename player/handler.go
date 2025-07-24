@@ -106,6 +106,8 @@ func (Handler) HandleHurt(ectx *player.Context, damage *float64, immune bool, at
 
 // HandleDeath handles the player dying to a particular damage cause.
 func (Handler) HandleDeath(p *player.Player, src world.DamageSource, keepInv *bool) {
+	slog.Info("[Player Someone died", "player", p.Name())
+
 	ctx := context.NewDeathContext(src, *keepInv)
 	ctx.SetKiller(context.AttackerFromSource(src))
 
@@ -147,6 +149,8 @@ func (Handler) HandleRespawn(p *player.Player, destination *mgl64.Vec3, w **worl
 
 	*destination = ctx.Destination()
 	*w = ctx.World()
+
+	slog.Info("[Player] Someone respawned", "player", p.Name(), "destination", *destination, "world", *w)
 }
 
 // HandleFoodLoss handles the player losing food. ctx.Cancel() may be called to cancel the food loss.
