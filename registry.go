@@ -13,7 +13,7 @@ type Registry[V any] struct {
 }
 
 // Store stores a value in the registry and returns the index at which it was stored.
-func (r *Registry[V]) Store(v V, priority priority) int32 {
+func (r *Registry[V]) Store(v V, priority Priority) int32 {
 	id := r.number.Add(1)
 	r.entries[id] = entry[V]{
 		id:       id,
