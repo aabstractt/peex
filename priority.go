@@ -3,9 +3,9 @@ package peex
 const (
 	HighestPriority Priority = iota
 	HighPriority
+	NormalPriority
 	LowestPriority
 	LowPriority
-	NormalPriority
 	MonitorPriority
 )
 

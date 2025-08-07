@@ -1,13 +1,16 @@
 package context
 
-import "github.com/df-mc/dragonfly/server/world"
+import (
+	"github.com/aabstractt/peex"
+	"github.com/df-mc/dragonfly/server/world"
+)
 
 type HealContext struct {
 	amount float64 // amount is the amount of health that will be healed.
 
 	src world.HealingSource // HealingSource is the source of the healing.
 
-	CancellableContext
+	peex.CancellableContext
 }
 
 // NewHealContext creates a new HealContext with the amount of health that will be healed and the source of the healing.

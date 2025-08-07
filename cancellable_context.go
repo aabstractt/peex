@@ -1,4 +1,4 @@
-package context
+package peex
 
 type CancellableContext struct {
 	cancelled bool // cancelled is true if the context is cancelled.

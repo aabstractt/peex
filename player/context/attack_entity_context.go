@@ -1,6 +1,9 @@
 package context
 
-import "github.com/df-mc/dragonfly/server/world"
+import (
+	"github.com/aabstractt/peex"
+	"github.com/df-mc/dragonfly/server/world"
+)
 
 type AttackEntityContext struct {
 	e world.Entity
@@ -10,7 +13,7 @@ type AttackEntityContext struct {
 
 	critical bool
 
-	CancellableContext
+	peex.CancellableContext
 }
 
 func NewAttackEntityContext(e world.Entity, force, height float64, critical bool) *AttackEntityContext {

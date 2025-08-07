@@ -1,9 +1,11 @@
 package context
 
+import "github.com/aabstractt/peex"
+
 type ChatContext struct {
 	message string
 
-	CancellableContext
+	peex.CancellableContext
 }
 
 // NewChatContext creates a new ChatContext with the message that was sent in the chat.

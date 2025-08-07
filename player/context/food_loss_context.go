@@ -1,9 +1,11 @@
 package context
 
+import "github.com/aabstractt/peex"
+
 type FoodLossContext struct {
 	from, to int
 
-	CancellableContext
+	peex.CancellableContext
 }
 
 // NewFoodLossContext creates a new FoodLossContext with the amount of food the player had before the food loss.

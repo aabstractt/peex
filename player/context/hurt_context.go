@@ -1,10 +1,12 @@
 package context
 
 import (
+	"time"
+
+	"github.com/aabstractt/peex"
 	"github.com/df-mc/dragonfly/server/entity"
 	"github.com/df-mc/dragonfly/server/player"
 	"github.com/df-mc/dragonfly/server/world"
-	"time"
 )
 
 type HurtContext struct {
@@ -23,7 +25,7 @@ type HurtContext struct {
 	// Source is the source of the damage that is dealt to the player.
 	src world.DamageSource
 
-	CancellableContext
+	peex.CancellableContext
 }
 
 // NewHurtContext creates a new HurtContext with the damage, attack immunity and source passed.

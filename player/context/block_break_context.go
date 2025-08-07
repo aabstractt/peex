@@ -1,6 +1,7 @@
 package context
 
 import (
+	"github.com/aabstractt/peex"
 	"github.com/df-mc/dragonfly/server/block/cube"
 	"github.com/df-mc/dragonfly/server/item"
 )
@@ -11,7 +12,7 @@ type BlockBreakContext struct {
 	drops []item.Stack // The slice of item stacks that will be dropped when the block is broken.
 	xp    int          // The amount of experience that will be dropped when the block is broken.
 
-	CancellableContext
+	peex.CancellableContext
 }
 
 // NewBlockBreakContext creates a new BlockBreakContext with the position of the block that is being broken.

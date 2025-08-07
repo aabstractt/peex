@@ -1,11 +1,14 @@
 package context
 
-import "github.com/go-gl/mathgl/mgl64"
+import (
+	"github.com/aabstractt/peex"
+	"github.com/go-gl/mathgl/mgl64"
+)
 
 type TeleportContext struct {
 	to mgl64.Vec3
 
-	CancellableContext
+	peex.CancellableContext
 }
 
 // NewTeleportContext creates a new TeleportContext with the position to which the player is teleporting.

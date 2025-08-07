@@ -1,6 +1,7 @@
 package context
 
 import (
+	"github.com/aabstractt/peex"
 	"github.com/df-mc/dragonfly/server/block/cube"
 	"github.com/go-gl/mathgl/mgl64"
 )
@@ -9,7 +10,7 @@ type MoveContext struct {
 	to  mgl64.Vec3
 	rot cube.Rotation
 
-	CancellableContext
+	peex.CancellableContext
 }
 
 func NewMoveContext(to mgl64.Vec3, rot cube.Rotation) *MoveContext {

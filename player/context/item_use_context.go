@@ -1,12 +1,15 @@
 package context
 
-import "github.com/df-mc/dragonfly/server/item"
+import (
+	"github.com/aabstractt/peex"
+	"github.com/df-mc/dragonfly/server/item"
+)
 
 type ItemUseContext struct {
 	handStack item.Stack // handStack is the item stack at his main hand.
 	leftStack item.Stack // leftStack is the item stack at his left hand.
 
-	CancellableContext
+	peex.CancellableContext
 }
 
 // NewItemUseContext creates a new ItemUseContext with the item stack that is being used.

@@ -1,6 +1,7 @@
 package context
 
 import (
+	"github.com/aabstractt/peex"
 	"github.com/df-mc/dragonfly/server/block/cube"
 	"github.com/df-mc/dragonfly/server/world"
 )
@@ -9,7 +10,7 @@ type BlockPlaceContext struct {
 	pos cube.Pos    // The position at which the block is being placed.
 	b   world.Block // The block that is being placed.
 
-	CancellableContext
+	peex.CancellableContext
 }
 
 // NewBlockPlaceContext creates a new BlockPlaceContext with the given position and block.
